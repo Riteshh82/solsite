@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import services from "./services-data.json";
+import TechLogo from "./TechLogo";
 
 export default function Services() {
   const [active, setActive] = useState(services[0].key);
@@ -109,8 +110,8 @@ export default function Services() {
               <div className="tech-grid">
                 {s.techs.map((t) => (
                   <div className="tech" key={t.name}>
-                    <div className="box" style={{ color: t.color }}>
-                      {t.box}
+                    <div className="box">
+                      <TechLogo name={t.name} />
                     </div>
                     <p>{t.name}</p>
                     <small>{t.small}</small>

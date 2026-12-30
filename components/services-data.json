@@ -23,26 +23,18 @@
     "techTitle": "Technologies we build with",
     "techs": [
       {
-        "box": "Re",
-        "color": "#2563EB",
         "name": "React",
         "small": "Interactive interfaces"
       },
       {
-        "box": "N",
-        "color": "#111827",
         "name": "Next.js",
         "small": "Fast, SEO-friendly sites"
       },
       {
-        "box": "JS",
-        "color": "#B45309",
         "name": "JavaScript",
         "small": "Web functionality"
       },
       {
-        "box": "Nd",
-        "color": "#15803D",
         "name": "Node.js",
         "small": "Forms & backends"
       }
@@ -74,26 +66,18 @@
     "techTitle": "Technologies we build with",
     "techs": [
       {
-        "box": "Re",
-        "color": "#2563EB",
         "name": "React",
         "small": "App interfaces"
       },
       {
-        "box": "N",
-        "color": "#111827",
         "name": "Next.js",
         "small": "Full-stack web apps"
       },
       {
-        "box": "PWA",
-        "color": "#7C3AED",
         "name": "PWA",
         "small": "Installable web apps"
       },
       {
-        "box": "Nd",
-        "color": "#15803D",
         "name": "Node.js",
         "small": "APIs & databases"
       }
@@ -125,26 +109,18 @@
     "techTitle": "Tools we work with",
     "techs": [
       {
-        "box": "AI",
-        "color": "#7C3AED",
         "name": "AI Chat",
         "small": "On request"
       },
       {
-        "box": "Wa",
-        "color": "#15803D",
         "name": "WhatsApp",
         "small": "Enquiry automation"
       },
       {
-        "box": "API",
-        "color": "#2563EB",
         "name": "Integrations",
         "small": "Forms, sheets, CRM"
       },
       {
-        "box": "⚙",
-        "color": "#B45309",
         "name": "Workflows",
         "small": "Reminders & follow-ups"
       }
@@ -176,26 +152,18 @@
     "techTitle": "How we design",
     "techs": [
       {
-        "box": "Aa",
-        "color": "#7C3AED",
         "name": "Typography",
         "small": "Clear, readable type"
       },
       {
-        "box": "◐",
-        "color": "#D6336C",
         "name": "Colour",
         "small": "Brand-matched palette"
       },
       {
-        "box": "▦",
-        "color": "#2563EB",
         "name": "Layouts",
         "small": "Mobile-first grids"
       },
       {
-        "box": "♿",
-        "color": "#15803D",
         "name": "Accessibility",
         "small": "Contrast & tap targets"
       }
@@ -227,26 +195,18 @@
     "techTitle": "Platforms & payments",
     "techs": [
       {
-        "box": "Sh",
-        "color": "#15803D",
         "name": "Shopify",
         "small": "On request"
       },
       {
-        "box": "Wo",
-        "color": "#7C3AED",
         "name": "WooCommerce",
         "small": "On request"
       },
       {
-        "box": "₹",
-        "color": "#2563EB",
         "name": "UPI Payments",
         "small": "Gateway setup"
       },
       {
-        "box": "Wa",
-        "color": "#B45309",
         "name": "WhatsApp Orders",
         "small": "Simple catalogue selling"
       }
@@ -278,26 +238,18 @@
     "techTitle": "What's covered",
     "techs": [
       {
-        "box": "🔒",
-        "color": "#15803D",
         "name": "SSL",
         "small": "Secure connection"
       },
       {
-        "box": "↺",
-        "color": "#2563EB",
         "name": "Backups",
         "small": "Regular & restorable"
       },
       {
-        "box": "◎",
-        "color": "#7C3AED",
         "name": "Monitoring",
         "small": "Uptime checks"
       },
       {
-        "box": "✎",
-        "color": "#B45309",
         "name": "Updates",
         "small": "Content changes"
       }

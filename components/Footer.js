@@ -33,7 +33,7 @@ export default function Footer() {
 
         </div>
 
-        <div className="copy"><span>© 2026 solsite. Made with sunshine in Vapi, Gujarat.</span>          <span>Fast even on weak internet ☀</span></div>
+        <div className="copy"><span>© 2026 solsite.</span></div>
       </div>
 
     </footer>
