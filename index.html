@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="solsite — websites with sunshine. Fast, friendly websites, apps and digital services for small businesses, startups, creators, clinics, shops and institutes in Vapi and across India.">
+<link rel="icon" href="data:,">
+<title>solsite — websites with sunshine</title>
+<script>
+/* Enable scroll-reveal hiding only when JS + IntersectionObserver are
+   available and motion is welcome. A fallback timer un-hides everything
+   if the main script never runs, so content is never stuck invisible. */
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+  document.documentElement.classList.add('js-anim');
+  window.__animFallback=setTimeout(function(){document.documentElement.classList.add('anim-fallback')},2500);
+}
+</script>
+<style>
+:root{
+  --bg:#FBFAFF; --ink:#111827; --muted:#5B6474; --line:#E7E4F5;
+  --violet:#7C3AED; --indigo:#4F46E5; --blue:#2563EB; --coral:#FF4D2E;
+  --lav:#EFE9FF; --sky:#E3ECFF; --pink:#FFE9F3; --mint:#E2F6EC; --peach:#FFF0DF;
+  --navy:#0B1026; --card:#fff; --radius:20px;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h2{font-size:clamp(1.9rem,5vw,2.9rem);letter-spacing:-.02em;line-height:1.12;font-weight:800}
+.lead{color:var(--muted);font-size:1.05rem;max-width:680px;margin-top:14px}
+.eyebrow{display:inline-block;background:var(--lav);color:var(--violet);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:7px 16px;border-radius:999px;margin-bottom:18px}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+:focus-visible{outline:3px solid rgba(124,58,237,.55);outline-offset:2px;border-radius:6px}
+
+/* Nav */
+header{position:sticky;top:0;z-index:50;background:rgba(251,250,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px;position:relative}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:1.45rem;letter-spacing:-.03em}
+.logo .dot{color:var(--violet)}
+.logo small{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;line-height:1}
+.navlinks{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px}
+.navlinks a{padding:8px 15px;border-radius:999px;font-size:.92rem;font-weight:600;color:#333a4a;min-height:38px;display:flex;align-items:center}
+.navlinks a:hover{background:var(--lav);color:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#0A0A0A;color:#fff;font-weight:700;font-size:.98rem;padding:14px 28px;border-radius:12px;border:1px solid #0A0A0A;min-height:52px;transition:transform .18s ease,background .18s ease;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--indigo);border-color:var(--indigo);transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--violet);border-color:#D8CCFB}
+.btn.ghost:hover{background:var(--lav);color:var(--violet)}
+.btn.small{padding:10px 20px;min-height:44px;font-size:.92rem;border-radius:10px}
+.menu-btn{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;font-size:1.2rem;cursor:pointer}
+
+/* Hero */
+.hero{padding:78px 0 60px;text-align:center;background:radial-gradient(720px 340px at 50% -60px,#E9E2FF 0%,rgba(233,226,255,0) 70%)}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.7rem,8.5vw,5.4rem);line-height:1.08;letter-spacing:-.015em}
+.hero h1 .grad{font-style:italic;background:linear-gradient(92deg,var(--violet),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .pill{display:inline-flex;align-items:center;gap:8px;vertical-align:middle;background:var(--lav);color:var(--violet);font-family:var(--sans);font-size:clamp(.8rem,2.6vw,1.15rem);font-weight:800;padding:.42em 1em;border-radius:999px;letter-spacing:0}
+.hero p{max-width:700px;margin:28px auto 0;font-size:clamp(1.05rem,2.6vw,1.3rem);color:#3d4457}
+.hero p em{color:var(--coral);font-style:italic;font-weight:600}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.hero-note{margin-top:16px;font-size:.9rem;color:var(--muted)}
+.sun{animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+.industries{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:34px}
+.industries span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.88rem;font-weight:600;color:#333a4a}
+
+/* Ticker */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;overflow:hidden;padding:18px 0}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 32s linear infinite}
+.ticker span{display:flex;align-items:center;gap:26px;padding-right:26px;font-size:1.12rem;font-style:italic;color:#2b3040;white-space:nowrap}
+.ticker i{width:7px;height:7px;border-radius:50%;background:var(--violet);flex:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* Service pages (tabs) */
+.services{background:#fff;border-bottom:1px solid var(--line)}
+.tabbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px;margin:40px auto 0;max-width:980px;box-shadow:0 10px 30px rgba(79,70,229,.07)}
+.tabbar button{font-family:inherit;font-size:.95rem;font-weight:700;color:#454d61;background:transparent;border:0;border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer;transition:background .18s ease,color .18s ease}
+.tabbar button:hover{background:var(--lav);color:var(--violet)}
+.tabbar button[aria-selected="true"]{background:linear-gradient(92deg,var(--violet),var(--indigo));color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.3)}
+.panel{padding-top:52px}
+.panel[hidden]{display:none}
+.panel-head{text-align:center;max-width:780px;margin:0 auto}
+.panel-head h3{font-size:clamp(2rem,6vw,3.3rem);letter-spacing:-.025em;line-height:1.1;font-weight:800;background:linear-gradient(92deg,#4C1D95,var(--violet) 55%,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel-head p{color:var(--muted);font-size:clamp(1rem,2.6vw,1.22rem);margin-top:18px}
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px}
+.info-card{border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;background:var(--bg)}
+.info-card h4{font-size:1.05rem;margin-bottom:14px}
+.info-card ul{list-style:none;padding:0}
+.info-card li{padding:7px 0 7px 28px;position:relative;font-size:.96rem;color:#333a4a;border-bottom:1px dashed var(--line)}
+.info-card li:last-child{border-bottom:0}
+.info-card li::before{content:"✓";position:absolute;left:2px;color:var(--violet);font-weight:900}
+.info-card p{color:var(--muted);font-size:.96rem}
+.info-card .big{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--ink);display:block;margin-bottom:6px}
+.tech-title{text-align:center;font-weight:800;font-size:1.05rem;margin:44px 0 20px}
+.tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:860px;margin:0 auto}
+.tech{text-align:center}
+.tech .box{background:#fff;border:1px solid var(--line);border-radius:22px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.35rem;letter-spacing:-.02em;box-shadow:0 8px 22px rgba(17,24,39,.05)}
+.tech p{font-weight:700;font-size:.95rem;margin-top:12px}
+.tech small{color:var(--muted);font-size:.8rem;display:block;margin-top:2px}
+.panel-cta{text-align:center;margin-top:42px}
+.panel-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:14px;max-width:640px;margin-left:auto;margin-right:auto}
+
+/* Work / sample projects */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.work-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.work-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(79,70,229,.13)}
+.browser{padding:26px 22px 0}
+.browser .bar{display:flex;gap:6px;margin-bottom:14px}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:rgba(17,24,39,.18)}
+.mock{background:#fff;border-radius:14px 14px 0 0;padding:20px 18px 26px;box-shadow:0 10px 26px rgba(17,24,39,.10);min-height:168px}
+.mock .tag{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.mock h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.15;margin:8px 0}
+.mock .lines i{display:block;height:8px;border-radius:99px;background:#ECEAF6;margin-top:8px}
+.mock .lines i:nth-child(2){width:72%}.mock .lines i:nth-child(3){width:46%}
+.mock .chip{display:inline-block;margin-top:14px;background:#0A0A0A;color:#fff;font-size:.74rem;font-weight:700;padding:7px 14px;border-radius:8px}
+.work-body{padding:20px 22px 24px}
+.work-body h3{font-size:1.12rem}
+.work-body p{color:var(--muted);font-size:.94rem;margin-top:6px}
+.badge{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.placeholder-tag{display:inline-block;margin-top:14px;font-size:.82rem;font-weight:700;color:#8a6d1a;background:#FFF6DE;border:1px dashed #E5C766;padding:6px 12px;border-radius:999px}
+
+/* Trust */
+.trust{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.founder{display:grid;grid-template-columns:340px 1fr;gap:26px;margin-top:44px;align-items:stretch}
+.founder-card{background:linear-gradient(150deg,var(--lav),var(--sky));border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;text-align:center}
+.avatar{width:118px;height:118px;border-radius:50%;margin:0 auto;background:#fff;border:2px dashed #C4B5FD;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--violet)}
+.avatar b{font-size:2rem;letter-spacing:-.02em;line-height:1}
+.avatar small{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.founder-card h3{font-size:1.4rem;margin-top:18px}
+.founder-card .role{color:var(--violet);font-weight:700;font-size:.92rem;margin-top:2px}
+.founder-card p{color:#454d61;font-size:.95rem;margin-top:12px}
+.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.trust-card{border:1px solid var(--line);border-radius:var(--radius);padding:24px 24px;background:var(--bg)}
+.trust-card .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--violet);background:var(--lav);margin-bottom:14px;font-size:1.05rem}
+.trust-card h3{font-size:1.08rem;margin-bottom:6px}
+.trust-card p{color:var(--muted);font-size:.94rem}
+.reviews{margin-top:26px;border:1.5px dashed #C4B5FD;border-radius:var(--radius);padding:32px 28px;text-align:center;background:#FCFBFF}
+.reviews h3{font-size:1.3rem}
+.reviews p{color:var(--muted);max-width:620px;margin:10px auto 0;font-size:.97rem}
+.stars{color:#E5C766;font-size:1.3rem;letter-spacing:.25em;margin-bottom:10px}
+
+/* Process (dark) */
+.process{background:var(--navy);color:#F4F3FF;border-radius:32px;margin:0 14px;padding:76px 0}
+.process .lead{color:#B9BCE0}
+.process .eyebrow{background:rgba(124,58,237,.25);color:#C9B8FF}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:46px}
+.step{border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:26px 20px;background:rgba(255,255,255,.04)}
+.step .n{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--blue));display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:16px}
+.step h3{font-size:1.05rem;margin-bottom:7px}
+.step p{color:#B9BCE0;font-size:.92rem}
+
+/* Pricing */
+.price-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;display:flex;flex-direction:column}
+.price-card.featured{border:2px solid var(--violet);box-shadow:0 20px 44px rgba(124,58,237,.15)}
+.price-card h3{font-size:1.2rem}
+.price-card .for{color:var(--muted);font-size:.92rem;margin:6px 0 14px}
+.price-card .from{font-weight:800;font-size:1.02rem;margin-bottom:14px}
+.price-card .from small{display:block;color:var(--muted);font-weight:600;font-size:.82rem}
+.price-card ul{list-style:none;padding:0;flex:1}
+.price-card li{padding:8px 0 8px 28px;position:relative;font-size:.95rem;border-bottom:1px dashed var(--line)}
+.price-card li::before{content:"✓";position:absolute;left:2px;color:var(--violet);font-weight:900}
+.price-card .btn{margin-top:22px;width:100%}
+.price-notes{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+
+/* FAQ + policies */
+.faq{max-width:780px;margin:42px auto 0}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+summary{cursor:pointer;font-weight:700;font-size:1.02rem;padding:20px 22px;min-height:52px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--violet);font-weight:400;flex:none}
+details[open] summary::after{content:"–"}
+details p{padding:0 22px 20px;color:var(--muted);font-size:.97rem}
+
+/* Contact + CTA */
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
+.contact-card h3{font-size:1rem;margin-bottom:8px}
+.contact-card p{color:var(--muted);font-size:.93rem}
+.contact-card a{color:var(--violet);font-weight:700;word-break:break-word}
+.cta{background:linear-gradient(120deg,var(--violet),var(--indigo) 55%,var(--blue));color:#fff;border-radius:32px;margin:0 14px 14px;padding:80px 0;text-align:center}
+.cta h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,6vw,3.6rem)}
+.cta p{color:#E3DEFF;max-width:580px;margin:16px auto 0;font-size:1.05rem}
+.cta .btn{background:#fff;color:var(--indigo);border-color:#fff;margin-top:34px}
+.cta .btn:hover{background:#0A0A0A;color:#fff;border-color:#0A0A0A}
+footer{padding:44px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.foot p{color:var(--muted);font-size:.92rem;max-width:340px;margin-top:10px}
+.foot nav{display:flex;flex-direction:column;gap:4px}
+.foot nav a,.foot nav span{padding:7px 0;font-weight:600;font-size:.95rem;min-height:36px;display:flex;align-items:center}
+.foot nav a:hover{color:var(--violet)}
+.foot nav span{color:var(--muted)}
+.copy{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* ===== Little animations (transform/opacity only, weak-internet friendly) ===== */
+@keyframes heroIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes chipIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes gradShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes panelFade{from{opacity:0}to{opacity:1}}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes twinkle{0%,100%{opacity:.45}50%{opacity:1}}
+
+/* Hero entrance, staggered */
+.hero h1{animation:heroIn .85s cubic-bezier(.22,.61,.36,1) backwards}
+.hero .wrap>p:first-of-type{animation:heroIn .85s cubic-bezier(.22,.61,.36,1) .16s backwards}
+.hero-cta{animation:heroIn .85s cubic-bezier(.22,.61,.36,1) .3s backwards}
+.hero-note{animation:heroIn .8s ease .42s backwards}
+.industries span{animation:chipIn .55s ease backwards;transition:transform .2s ease,border-color .2s ease,color .2s ease}
+.industries span:nth-child(1){animation-delay:.5s}.industries span:nth-child(2){animation-delay:.56s}
+.industries span:nth-child(3){animation-delay:.62s}.industries span:nth-child(4){animation-delay:.68s}
+.industries span:nth-child(5){animation-delay:.74s}.industries span:nth-child(6){animation-delay:.8s}
+.industries span:nth-child(7){animation-delay:.86s}.industries span:nth-child(8){animation-delay:.92s}
+
+/* Living gradients */
+.hero h1 .grad{background-size:220% auto;animation:gradShift 7s ease-in-out infinite alternate}
+.cta{background-size:190% 190%;animation:gradShift 14s ease-in-out infinite alternate}
+.panel-head h3{background-size:220% auto;animation:gradShift 9s ease-in-out infinite alternate}
+.tabbar button[aria-selected="true"]{background-size:200% auto;animation:gradShift 6s ease-in-out infinite alternate}
+
+/* Sun mascot: gentle float, slower in the CTA */
+.sun{transform-origin:50% 50%}
+.cta .sun{animation-duration:6s}
+.anim-paused{animation-play-state:paused !important}
+
+/* Ticker: soft faded edges, pauses on hover / when offscreen */
+.ticker{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker:hover .ticker-track{animation-play-state:paused}
+
+/* Scroll reveal (classes added only when JS can reveal them) */
+/* :where() keeps specificity low so .reveal-in and hover lifts always win */
+.js-anim :where(.center,.work-card,.founder-card,.trust-card,.reviews,
+  .process-head,.step,.price-card,.price-notes .info-card,.faq details,
+  .contact-card,.cta h2,.cta p){
+  opacity:0;transform:translateY(22px)}
+.js-anim .reveal-in{opacity:1;transform:none;
+  transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.22,.61,.36,1) var(--d,0ms)}
+.js-anim .reveal-done{opacity:1;transform:none}
+.anim-fallback .center,.anim-fallback .work-card,
+.anim-fallback .founder-card,.anim-fallback .trust-card,.anim-fallback .reviews,
+.anim-fallback .process-head,.anim-fallback .step,.anim-fallback .price-card,
+.anim-fallback .price-notes .info-card,.anim-fallback .faq details,
+.anim-fallback .contact-card,.anim-fallback .cta h2,.anim-fallback .cta p{
+  opacity:1 !important;transform:none !important;transition:none !important}
+
+/* Card / chip hover lifts (pointer devices only, no sticky mobile hover) */
+.trust-card,.price-card,.contact-card,.step,.info-card,.tech .box{
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+@media(hover:hover){
+  .trust-card:hover,.contact-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(79,70,229,.11);border-color:#D8CCFB}
+  .price-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(79,70,229,.13)}
+  .price-card.featured:hover{box-shadow:0 24px 48px rgba(124,58,237,.2)}
+  .step:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.32)}
+  .tech:hover .box{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 30px rgba(17,24,39,.09);border-color:#D8CCFB}
+  .industries span:hover{transform:translateY(-2px);border-color:#C4B5FD;color:var(--violet)}
+  .navlinks a{position:relative}
+  .navlinks a::after{content:"";position:absolute;left:15px;right:15px;bottom:6px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,var(--violet),var(--blue));transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+  .navlinks a:hover::after{transform:scaleX(1)}
+}
+
+/* Buttons: shine sweep + arrow nudge */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.38) 50%,transparent 68%);
+  transform:translateX(-130%);transition:transform .65s ease}
+.btn.ghost::after{background:linear-gradient(115deg,transparent 32%,rgba(124,58,237,.14) 50%,transparent 68%)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn .arrow{display:inline-block;transition:transform .25s ease}
+@media(hover:hover){
+  .btn:hover::after{transform:translateX(130%)}
+  .btn:hover .arrow{transform:translateX(4px)}
+}
+
+/* Tabs: underline sweep + panel fade with staggered contents */
+.tabbar button{position:relative}
+.tabbar button::after{content:"";position:absolute;left:20px;right:20px;bottom:9px;height:2px;border-radius:2px;
+  background:rgba(255,255,255,.85);transform:scaleX(0);transition:transform .3s ease}
+.tabbar button[aria-selected="true"]::after{transform:scaleX(1)}
+.panel.panel-in{animation:panelFade .4s ease backwards}
+.panel.panel-in .panel-head{animation:riseIn .55s ease backwards}
+.panel.panel-in .panel-grid .info-card{animation:riseIn .55s ease backwards}
+.panel.panel-in .panel-grid .info-card:nth-child(2){animation-delay:.1s}
+.panel.panel-in .tech{animation:riseIn .5s ease backwards}
+.panel.panel-in .tech:nth-child(1){animation-delay:.14s}
+.panel.panel-in .tech:nth-child(2){animation-delay:.2s}
+.panel.panel-in .tech:nth-child(3){animation-delay:.26s}
+.panel.panel-in .tech:nth-child(4){animation-delay:.32s}
+.panel.panel-in .panel-cta{animation:riseIn .5s ease .36s backwards}
+
+/* FAQ: rotating plus + gentle answer fade */
+summary{transition:color .2s ease}
+summary:hover{color:var(--violet)}
+summary::after{transition:transform .3s ease}
+details[open] summary::after{content:"+";transform:rotate(45deg)}
+details[open] p{animation:faqIn .35s ease backwards}
+details{transition:border-color .25s ease}
+details:hover{border-color:#D8CCFB}
+.stars{animation:twinkle 2.6s ease-in-out infinite}
+
+@media print{
+  .js-anim .center,.js-anim .work-card,.js-anim .founder-card,
+  .js-anim .trust-card,.js-anim .reviews,.js-anim .process-head,.js-anim .step,
+  .js-anim .price-card,.js-anim .price-notes .info-card,.js-anim .faq details,
+  .js-anim .contact-card,.js-anim .cta h2,.js-anim .cta p{opacity:1;transform:none}
+  .hero h1,.hero .wrap>p:first-of-type,.hero-cta,.hero-note,.industries span,
+  .panel.panel-in,.panel.panel-in .panel-head,.panel.panel-in .tech{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero h1,.hero .wrap>p:first-of-type,.hero-cta,.hero-note,.industries span,
+  .hero h1 .grad,.cta,.panel-head h3,.tabbar button[aria-selected="true"],
+  .panel.panel-in,.panel.panel-in .panel-head,.panel.panel-in .panel-grid .info-card,
+  .panel.panel-in .tech,.panel.panel-in .panel-cta,details[open] p,.stars{animation:none}
+  .btn::after{display:none}
+  .btn .arrow,.tabbar button::after,.summary::after,summary::after,
+  .trust-card,.price-card,.contact-card,.step,.info-card,.tech .box,
+  .industries span,details{transition:none}
+  .js-anim .center,.js-anim .work-card,.js-anim .founder-card,
+  .js-anim .trust-card,.js-anim .reviews,.js-anim .process-head,.js-anim .step,
+  .js-anim .price-card,.js-anim .price-notes .info-card,.js-anim .faq details,
+  .js-anim .contact-card,.js-anim .cta h2,.js-anim .cta p{opacity:1;transform:none}
+}
+
+@media(max-width:980px){
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .founder{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .grid3{grid-template-columns:1fr}
+  .panel-grid,.price-notes{grid-template-columns:1fr}
+  .navlinks{display:none;position:absolute;top:74px;left:16px;right:16px;flex-direction:column;border-radius:18px;padding:10px;box-shadow:0 22px 44px rgba(17,24,39,.14);z-index:60}
+  .navlinks.open{display:flex}
+  .navlinks a{padding:13px 16px}
+  .menu-btn{display:block}
+  .nav .btn{display:none}
+  section{padding:56px 0}
+  .process,.cta{margin:0 8px;border-radius:24px;padding:60px 0}
+  .cta{margin-bottom:8px}
+  .tabbar{border-radius:24px}
+  .tabbar button{flex:1 1 42%;padding:12px 10px}
+}
+@media(max-width:560px){
+  .steps,.trust-grid,.contact-grid{grid-template-columns:1fr}
+  .tech-grid{grid-template-columns:repeat(2,1fr)}
+  .hero h1 .pill{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sun,.ticker-track{animation:none}
+  .btn,.work-card,.tabbar button{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="solsite home">
+      <svg class="sun" width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#7C3AED" stroke-width="3.4" stroke-linecap="round"><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9 9l4.2 4.2M34.8 34.8L39 39M39 9l-4.2 4.2M13.2 34.8L9 39"/></g><circle cx="24" cy="24" r="11.5" fill="#FFC53D"/><circle cx="20.4" cy="22.6" r="1.7" fill="#111827"/><circle cx="27.6" cy="22.6" r="1.7" fill="#111827"/><path d="M19.6 27.2c1.4 1.8 3 2.6 4.4 2.6s3-.8 4.4-2.6" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>solsite<span class="dot">.</span><small>websites with sunshine</small></span>
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main">
+      <a href="#services">Services</a><a href="#work">Work</a><a href="#trust">Why solsite</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn small" href="https://instagram.com/solsite.in" target="_blank" rel="noopener">Start a project →</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <h1>Your business,<br>
+        <span class="pill">☀ shops · clinics · startups · creators</span>
+        <span class="grad">shining</span><br>
+        online.</h1>
+      <p>solsite builds fast, friendly websites and digital services for small businesses of every kind — pages that <em>load in a blink, even on weak internet</em>, and turn visitors into enquiries, bookings and sales.</p>
+      <div class="hero-cta">
+        <a class="btn" href="https://instagram.com/solsite.in" target="_blank" rel="noopener">DM “SITE” on Instagram →</a>
+        <a class="btn ghost" href="#services">Explore services</a>
+      </div>
+      <p class="hero-note">Based in Vapi, working online across India · Written quote before we start · You own your domain &amp; content</p>
+      <div class="industries" aria-label="Who solsite works with">
+        <span>Shops &amp; stores</span><span>Clinics &amp; salons</span><span>Startups</span><span>Creators</span><span>Restaurants &amp; cafés</span><span>Coaching &amp; institutes</span><span>Consultants</span><span>Local services</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker">
+      <span>Web Development <i></i></span><span>App Development <i></i></span><span>AI &amp; Automation <i></i></span><span>UI/UX Design <i></i></span><span>E-commerce <i></i></span><span>Care &amp; Hosting <i></i></span><span>Fast on Weak Internet <i></i></span><span>WhatsApp Enquiries <i></i></span>
+    </div>
+  </div>
+
+  <!-- SERVICE PAGES -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Services</span>
+        <h2>Pick a service.<br>See exactly what's included.</h2>
+        <p class="lead">No vague promises — each service page below lists what you get, what we deliver, and how long it usually takes. Final scope and price are always confirmed in a written quote first.</p>
+      </div>
+
+      <div class="tabbar" role="tablist" aria-label="solsite services">
+        <button role="tab" id="tab-web" aria-controls="panel-web" aria-selected="true" data-panel="panel-web">Web Development</button>
+        <button role="tab" id="tab-app" aria-controls="panel-app" aria-selected="false" tabindex="-1" data-panel="panel-app">App Development</button>
+        <button role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="false" tabindex="-1" data-panel="panel-ai">AI &amp; Automation</button>
+        <button role="tab" id="tab-design" aria-controls="panel-design" aria-selected="false" tabindex="-1" data-panel="panel-design">UI/UX Design</button>
+        <button role="tab" id="tab-ecom" aria-controls="panel-ecom" aria-selected="false" tabindex="-1" data-panel="panel-ecom">E-commerce</button>
+        <button role="tab" id="tab-care" aria-controls="panel-care" aria-selected="false" tabindex="-1" data-panel="panel-care">Care &amp; Hosting</button>
+      </div>
+
+      <!-- WEB -->
+      <div class="panel" role="tabpanel" id="panel-web" aria-labelledby="tab-web">
+        <div class="panel-head">
+          <h3>Web Development</h3>
+          <p>We build modern, high-performance websites that are responsive, secure and easy to use on any phone — designed around one clear action for your customer: call, message, book or buy. Lightweight code means your pages stay fast even on weak internet.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="info-card"><h4>What's included</h4>
+            <ul><li>Mobile-first design in your brand colours</li><li>Services, about, gallery &amp; contact pages</li><li>Call, WhatsApp &amp; enquiry buttons</li><li>Google Maps, timings &amp; review links</li><li>Basic SEO setup (titles, descriptions, sitemap)</li><li>Speed optimisation for slow connections</li></ul></div>
+          <div class="info-card"><h4>Deliverables &amp; timeline</h4>
+            <span class="big">About 1–3 weeks</span>
+            <p>Typical for a small-business site once your content is ready. You receive the live website on your own domain, login/access details, and a short handover note explaining how everything works.</p>
+            <ul style="margin-top:12px"><li>Homepage design for your approval first</li><li>Two revision rounds included</li><li>Launch checklist &amp; basic training</li></ul></div>
+        </div>
+        <p class="tech-title">Technologies we build with</p>
+        <div class="tech-grid">
+          <div class="tech"><div class="box" style="color:#2563EB">Re</div><p>React</p><small>Interactive interfaces</small></div>
+          <div class="tech"><div class="box" style="color:#111827">N</div><p>Next.js</p><small>Fast, SEO-friendly sites</small></div>
+          <div class="tech"><div class="box" style="color:#B45309">JS</div><p>JavaScript</p><small>Web functionality</small></div>
+          <div class="tech"><div class="box" style="color:#15803D">Nd</div><p>Node.js</p><small>Forms &amp; backends</small></div>
+        </div>
+        <div class="panel-cta"><a class="btn" href="https://instagram.com/solsite.in" target="_blank" rel="noopener">Get a website quote →</a></div>
+      </div>
+
+      <!-- APP -->
+      <div class="panel" role="tabpanel" id="panel-app" aria-labelledby="tab-app">
+        <div class="panel-head">
+          <h3>App Development</h3>
+          <p>For businesses that need more than a website — booking systems, customer dashboards, order tracking or internal tools. We start with the simplest version that solves your problem, so you don't pay for features nobody uses.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="info-card"><h4>What's included</h4>
+            <ul><li>Progressive web apps (installable, no app-store wait)</li><li>Login, dashboards &amp; admin panels</li><li>Booking, enquiry &amp; order workflows</li><li>Notifications via email or WhatsApp</li><li>Database setup &amp; backups</li><li>Testing on real phones before launch</li></ul></div>
+          <div class="info-card"><h4>Deliverables &amp; timeline</h4>
+            <span class="big">About 3–8 weeks</span>
+            <p>Depends on features; we agree a fixed scope and milestone plan before starting. You see a working demo at each milestone — payment is linked to those milestones, not paid all upfront.</p>
+            <ul style="margin-top:12px"><li>Feature list agreed in writing</li><li>Demo link at every milestone</li><li>Handover of code &amp; accounts</li></ul></div>
+        </div>
+        <p class="tech-title">Technologies we build with</p>
+        <div class="tech-grid">
+          <div class="tech"><div class="box" style="color:#2563EB">Re</div><p>React</p><small>App interfaces</small></div>
+          <div class="tech"><div class="box" style="color:#111827">N</div><p>Next.js</p><small>Full-stack web apps</small></div>
+          <div class="tech"><div class="box" style="color:#7C3AED">PWA</div><p>PWA</p><small>Installable web apps</small></div>
+          <div class="tech"><div class="box" style="color:#15803D">Nd</div><p>Node.js</p><small>APIs &amp; databases</small></div>
+        </div>
+        <p class="panel-note">Native Android/iOS apps are available on request with trusted partners — we'll tell you honestly if a web app is the smarter, cheaper first step.</p>
+        <div class="panel-cta"><a class="btn" href="https://instagram.com/solsite.in" target="_blank" rel="noopener">Discuss your app idea →</a></div>
+      </div>
+
+      <!-- AI -->
+      <div class="panel" role="tabpanel" id="panel-ai" aria-labelledby="tab-ai">
+        <div class="panel-head">
+          <h3>AI &amp; Automation</h3>
+          <p>Practical automation for small teams: instant replies to common questions, enquiry sorting, follow-up reminders and simple chat assistants trained on your own business information — so no lead waits while you're busy.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="info-card"><h4>What's included</h4>
+            <ul><li>Website chat assistant for FAQs</li><li>WhatsApp enquiry auto-replies &amp; routing</li><li>Lead capture into a sheet or CRM</li><li>Follow-up &amp; reminder workflows</li><li>Review-request messages after service</li><li>Human handover whenever a person is needed</li></ul></div>
+          <div class="info-card"><h4>Deliverables &amp; timeline</h4>
+            <span class="big">About 1–4 weeks</span>
+            <p>We map your current process first, automate one workflow at a time, and test with real examples from your business before it goes live. You approve every message template.</p>
+            <ul style="margin-top:12px"><li>Workflow map before building</li><li>You approve all message wording</li><li>Usage costs explained upfront</li></ul></div>
+        </div>
+        <p class="tech-title">Tools we work with</p>
+        <div class="tech-grid">
+          <div class="tech"><div class="box" style="color:#7C3AED">AI</div><p>AI Chat</p><small>On request</small></div>
+          <div class="tech"><div class="box" style="color:#15803D">Wa</div><p>WhatsApp</p><small>Enquiry automation</small></div>
+          <div class="tech"><div class="box" style="color:#2563EB">API</div><p>Integrations</p><small>Forms, sheets, CRM</small></div>
+          <div class="tech"><div class="box" style="color:#B45309">⚙</div><p>Workflows</p><small>Reminders &amp; follow-ups</small></div>
+        </div>
+        <p class="panel-note">Advanced AI features are scoped case-by-case, with partners where needed — we'll only recommend automation that genuinely saves you time.</p>
+        <div class="panel-cta"><a class="btn" href="https://instagram.com/solsite.in" target="_blank" rel="noopener">Automate one workflow →</a></div>
+      </div>
+
+      <!-- DESIGN -->
+      <div class="panel" role="tabpanel" id="panel-design" aria-labelledby="tab-design">
+        <div class="panel-head">
+          <h3>UI/UX Design</h3>
+          <p>Design that makes your business look established and makes the next step obvious. We design for your actual customers — often on mid-range phones, often in a hurry — not for design awards.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="info-card"><h4>What's included</h4>
+            <ul><li>Homepage &amp; key-page designs</li><li>Colour, font &amp; logo usage direction</li><li>Mobile and desktop layouts</li><li>Readable text &amp; accessible contrast</li><li>Buttons and forms designed to be tapped easily</li><li>Design files handed over to you</li></ul></div>
+          <div class="info-card"><h4>Deliverables &amp; timeline</h4>
+            <span class="big">About 1–2 weeks</span>
+            <p>You review designs before any building starts, so changes are cheap and fast. Two revision rounds are included; extra rounds are quoted transparently if you want them.</p>
+            <ul style="margin-top:12px"><li>Design approval before development</li><li>Two revision rounds included</li><li>Files &amp; assets are yours</li></ul></div>
+        </div>
+        <p class="tech-title">How we design</p>
+        <div class="tech-grid">
+          <div class="tech"><div class="box" style="color:#7C3AED">Aa</div><p>Typography</p><small>Clear, readable type</small></div>
+          <div class="tech"><div class="box" style="color:#D6336C">◐</div><p>Colour</p><small>Brand-matched palette</small></div>
+          <div class="tech"><div class="box" style="color:#2563EB">▦</div><p>Layouts</p><small>Mobile-first grids</small></div>
+          <div class="tech"><div class="box" style="color:#15803D">♿</div><p>Accessibility</p><small>Contrast &amp; tap targets</small></div>
+        </div>
+        <div class="panel-cta"><a class="btn" href="https://instagram.com/solsite.in" target="_blank" rel="noopener">Start with a design →</a></div>
+      </div>
+
+      <!-- ECOM -->
+      <div class="panel" role="tabpanel" id="panel-ecom" aria-labelledby="tab-ecom">
+        <div class="panel-head">
+          <h3>E-commerce</h3>
+          <p>Sell online without the headache: a clean product catalogue, UPI-friendly checkout, and order notifications that reach you instantly. Start small, add features as sales grow.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="info-card"><h4>What's included</h4>
+            <ul><li>Product catalogue with photos &amp; prices</li><li>Cart &amp; checkout setup</li><li>UPI / card payment gateway integration</li><li>Order alerts on email or WhatsApp</li><li>Delivery &amp; returns information pages</li><li>Basic training to add products yourself</li></ul></div>
+          <div class="info-card"><h4>Deliverables &amp; timeline</h4>
+            <span class="big">About 2–5 weeks</span>
+            <p>Timeline depends on product count and payment-gateway approval (which is in your business name, so payouts go directly to you). We test a full order together before launch.</p>
+            <ul style="margin-top:12px"><li>Payments settle to your account</li><li>Test order before go-live</li><li>Product-upload guidance included</li></ul></div>
+        </div>
+        <p class="tech-title">Platforms &amp; payments</p>
+        <div class="tech-grid">
+          <div class="tech"><div class="box" style="color:#15803D">Sh</div><p>Shopify</p><small>On request</small></div>
+          <div class="tech"><div class="box" style="color:#7C3AED">Wo</div><p>WooCommerce</p><small>On request</small></div>
+          <div class="tech"><div class="box" style="color:#2563EB">₹</div><p>UPI Payments</p><small>Gateway setup</small></div>
+          <div class="tech"><div class="box" style="color:#B45309">Wa</div><p>WhatsApp Orders</p><small>Simple catalogue selling</small></div>
+        </div>
+        <p class="panel-note">Platform and gateway fees are paid by you directly to the provider — we'll show you the exact costs before you commit, with no hidden markups.</p>
+        <div class="panel-cta"><a class="btn" href="https://instagram.com/solsite.in" target="_blank" rel="noopener">Plan your online store →</a></div>
+      </div>
+
+      <!-- CARE -->
+      <div class="panel" role="tabpanel" id="panel-care" aria-labelledby="tab-care">
+        <div class="panel-head">
+          <h3>Care &amp; Hosting</h3>
+          <p>Your website stays live, secure and up to date without you touching anything. Domain, hosting, SSL, backups and small content updates — handled, with a human you can message when something needs changing.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="info-card"><h4>What's included</h4>
+            <ul><li>Domain &amp; hosting setup in your name</li><li>SSL certificate (the padlock) kept active</li><li>Regular backups</li><li>Small content updates each month</li><li>Uptime &amp; security checks</li><li>Renewal reminders before anything expires</li></ul></div>
+          <div class="info-card"><h4>How it works</h4>
+            <span class="big">Monthly, cancel anytime</span>
+            <p>No long lock-in contracts. If you ever leave, your domain, content and backups go with you — we hand over access details and help with the move.</p>
+            <ul style="margin-top:12px"><li>Everything registered in your name</li><li>Support reply within one business day</li><li>No lock-in, ever</li></ul></div>
+        </div>
+        <p class="tech-title">What's covered</p>
+        <div class="tech-grid">
+          <div class="tech"><div class="box" style="color:#15803D">🔒</div><p>SSL</p><small>Secure connection</small></div>
+          <div class="tech"><div class="box" style="color:#2563EB">↺</div><p>Backups</p><small>Regular &amp; restorable</small></div>
+          <div class="tech"><div class="box" style="color:#7C3AED">◎</div><p>Monitoring</p><small>Uptime checks</small></div>
+          <div class="tech"><div class="box" style="color:#B45309">✎</div><p>Updates</p><small>Content changes</small></div>
+        </div>
+        <div class="panel-cta"><a class="btn" href="https://instagram.com/solsite.in" target="_blank" rel="noopener">Ask about care plans →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Sample work</span>
+        <h2>See the style before<br>you spend a rupee.</h2>
+        <p class="lead">solsite is new and honest about it — no fake clients, no borrowed reviews, no invented numbers. These sample projects show the quality and style you can expect; real client work will replace them as it launches.</p>
+      </div>
+      <div class="grid3">
+        <article class="work-card">
+          <div class="browser" style="background:var(--sky)"><div class="bar"><i></i><i></i><i></i></div>
+            <div class="mock"><span class="tag" style="color:var(--blue)">Appointments open</span><h3>Care you can<br>book in one tap.</h3><div class="lines"><i></i><i></i><i></i></div><span class="chip">Book an appointment</span></div>
+          </div>
+          <div class="work-body"><span class="badge" style="background:var(--sky);color:var(--blue)">Sample · Clinic / salon</span>
+            <h3>Clinic &amp; salon website</h3><p>Services, doctor/stylist profiles, timings and one-tap booking — everything a patient or customer checks before visiting.</p>
+            <span class="placeholder-tag">Sample project — real client work coming soon</span></div>
+        </article>
+        <article class="work-card">
+          <div class="browser" style="background:var(--pink)"><div class="bar"><i></i><i></i><i></i></div>
+            <div class="mock"><span class="tag" style="color:#D6336C">New collection</span><h3>Your shop,<br>open 24×7.</h3><div class="lines"><i></i><i></i><i></i></div><span class="chip">Shop the collection</span></div>
+          </div>
+          <div class="work-body"><span class="badge" style="background:var(--pink);color:#D6336C">Sample · Shop / e-commerce</span>
+            <h3>Store &amp; e-commerce website</h3><p>Product catalogue, prices, UPI checkout and WhatsApp order alerts — built to load fast on any phone.</p>
+            <span class="placeholder-tag">Sample project — live link coming soon</span></div>
+        </article>
+        <article class="work-card">
+          <div class="browser" style="background:var(--lav)"><div class="bar"><i></i><i></i><i></i></div>
+            <div class="mock"><span class="tag" style="color:var(--violet)">Admissions open</span><h3>Learn. Score.<br>Shine brighter.</h3><div class="lines"><i></i><i></i><i></i></div><span class="chip">Book a free demo class</span></div>
+          </div>
+          <div class="work-body"><span class="badge" style="background:var(--lav);color:var(--violet)">Sample · Coaching / institute</span>
+            <h3>Institute website</h3><p>One example among many: courses, batches, results and an enquiry form that lands straight in your WhatsApp.</p>
+            <span class="placeholder-tag">Sample project — replace with real client work</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust" id="trust">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Why trust solsite</span>
+        <h2>Everything checkable.<br>Nothing exaggerated.</h2>
+        <p class="lead">Before paying anyone, customers look for a real person, clear pricing, written scope, ownership and support after launch. Here's exactly where solsite stands on each — including what we don't have yet.</p>
+      </div>
+
+      <div class="founder">
+        <div class="founder-card">
+          <div class="avatar"><b>RY</b><small>Your photo here</small></div>
+          <h3>Ritesh Yadav</h3>
+          <p class="role">Founder, solsite · Vapi, Gujarat</p>
+          <p>You talk directly with the person building your website — no sales team, no handoffs, no disappearing after payment. If something's wrong, you message Ritesh and Ritesh fixes it.</p>
+          <span class="placeholder-tag">Photo to be added</span>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-card"><div class="ic">✎</div><h3>Written scope &amp; fixed quote</h3><p>Pages, features, timeline and price are agreed in writing before work starts. If something extra is needed later, it's quoted first — never added silently to your bill.</p></div>
+          <div class="trust-card"><div class="ic">₹</div><h3>Milestone payments</h3><p>You don't pay everything upfront. Payment is split across milestones — for example, an advance to start, a part on design approval, and the balance at launch.</p></div>
+          <div class="trust-card"><div class="ic">🔑</div><h3>You own everything</h3><p>Domain, hosting, content and design files are in your name. If you ever move to another developer, everything goes with you. No lock-in, no hostage situations.</p></div>
+          <div class="trust-card"><div class="ic">☀</div><h3>Support after launch</h3><p>Launch isn't goodbye. Care plans cover updates, backups and security, and support messages are answered within one business day.</p></div>
+          <div class="trust-card"><div class="ic">✓</div><h3>Approval at every step</h3><p>You approve the design before building, and see a demo before launch. Two revision rounds are included in every project as standard.</p></div>
+          <div class="trust-card"><div class="ic">◎</div><h3>No fake proof</h3><p>We're new, so we won't invent clients, ratings or results. Sample work is labelled as sample, and real reviews will appear here — linked to Google — as clients come on board.</p></div>
+        </div>
+      </div>
+
+      <div class="reviews">
+        <div class="stars" aria-hidden="true">☆ ☆ ☆ ☆ ☆</div>
+        <h3>Client reviews coming soon</h3>
+        <p>This space is reserved for real, verifiable reviews — with client names, business names and a link to our Google profile so you can check them yourself. Until then, judge us by the sample work, the written quote, and a direct conversation with Ritesh.</p>
+        <span class="placeholder-tag">Google reviews link coming soon</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="process-head">
+        <span class="eyebrow">How it works</span>
+        <h2>From first message to live<br>website, in five clear steps.</h2>
+        <p class="lead">Simple, transparent and quick — you always know what happens next, what it costs, and when you approve it.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Say hello</h3><p>DM “SITE” on Instagram. Two lines about your business is enough to start — no forms, no sales calls.</p></div>
+        <div class="step"><div class="n">2</div><h3>Written quote</h3><p>You get scope, timeline and a fixed price in writing, with payment milestones. No obligation to proceed.</p></div>
+        <div class="step"><div class="n">3</div><h3>Approve the design</h3><p>See your homepage design in your colours. You react, we refine — before any building begins.</p></div>
+        <div class="step"><div class="n">4</div><h3>We build &amp; test</h3><p>Full build with your content, tested on real phones and slow connections. You review a demo link.</p></div>
+        <div class="step"><div class="n">5</div><h3>Launch &amp; support</h3><p>Live on your domain, with access details handed over. Care plans keep it updated and secure.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Pricing</span>
+        <h2>Honest packages,<br>quoted before we start.</h2>
+        <p class="lead">Every business is different, so final pricing is a fixed written quote after a short chat — no surprises later. Pick the shape that fits you.</p>
+      </div>
+      <div class="grid3">
+        <article class="price-card"><h3>Starter</h3><p class="for">A clean one-page presence for a new or small business.</p>
+          <p class="from">Starting price to be added<small>Confirmed in your written quote</small></p>
+          <ul><li>One-page website</li><li>Services &amp; contact section</li><li>Call &amp; WhatsApp buttons</li><li>Google Maps &amp; timings</li><li>Mobile-first, fast loading</li></ul>
+          <a class="btn ghost" href="https://instagram.com/solsite.in" target="_blank" rel="noopener">Ask for a quote</a></article>
+        <article class="price-card featured"><span class="badge" style="background:var(--lav);color:var(--violet)">Most popular</span><h3>Growth</h3><p class="for">The full website for growing businesses, clinics, stores and institutes.</p>
+          <p class="from">Starting price to be added<small>Confirmed in your written quote</small></p>
+          <ul><li>Up to 6 pages (services, about, gallery…)</li><li>Enquiry / booking form</li><li>Reviews &amp; testimonials section</li><li>Domain + hosting setup</li><li>Basic Google presence setup</li></ul>
+          <a class="btn" href="https://instagram.com/solsite.in" target="_blank" rel="noopener">Ask for a quote</a></article>
+        <article class="price-card"><h3>Care Plan</h3><p class="for">Ongoing hosting, security and updates after your site is live.</p>
+          <p class="from">Monthly price to be added<small>Cancel anytime, no lock-in</small></p>
+          <ul><li>Hosting &amp; SSL managed</li><li>Monthly content updates</li><li>Backups &amp; security checks</li><li>Offer / campaign pages</li><li>Support within one business day</li></ul>
+          <a class="btn ghost" href="https://instagram.com/solsite.in" target="_blank" rel="noopener">Ask for a quote</a></article>
+      </div>
+
+      <div class="price-notes">
+        <div class="info-card"><h4>What affects the price?</h4>
+          <ul><li>Number of pages and amount of content</li><li>Online payments, booking or login features</li><li>Custom design vs. adapting a proven layout</li><li>Content writing or photo help, if you need it</li><li>Third-party costs (domain, gateway fees) — paid by you directly, shown upfront</li></ul></div>
+        <div class="info-card"><h4>How payment works</h4>
+          <ul><li>Written quote first — no work, no payment</li><li>Small advance to reserve your slot</li><li>Next part only after you approve the design</li><li>Balance at launch, after you've seen the live site</li><li>Exact split is stated in your quote</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:8px">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Questions</span>
+        <h2>Before you ask…</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Who actually builds my website?</summary><p>Ritesh, the founder — the same person you message on Instagram. For specialised work (like native mobile apps or advanced AI), trusted partners may help, and we'll tell you before involving anyone.</p></details>
+        <details><summary>How long does a website take?</summary><p>A starter site typically launches in about a week once your content (logo, photos, service details) is ready. Bigger projects get a clear timeline in the written quote before we begin.</p></details>
+        <details><summary>What does it cost, exactly?</summary><p>It depends on pages and features, so we give a fixed written quote after a short chat — before any work or payment. Starting prices will be published here soon; until then, DM “SITE” and we'll reply with options for your budget.</p></details>
+        <details><summary>Do I own my website and domain?</summary><p>Yes, 100%. The domain and hosting are registered in your name, and the content and design files are yours. If you ever move on, everything goes with you — no lock-in.</p></details>
+        <details><summary>How many revisions do I get?</summary><p>Two revision rounds are included as standard — one at design stage, one before launch. If you want more changes after that, they're quoted transparently before we do them.</p></details>
+        <details><summary>Will it load fast on slow internet?</summary><p>Yes — that's the whole point of solsite. Pages are built lightweight: no heavy videos, no bloated templates, optimised images. They open smoothly even on weak 3G/4G connections.</p></details>
+        <details><summary>I don't have content or photos. Can you help?</summary><p>Absolutely. Send whatever you have — even a brochure or Instagram posts — and we'll shape it into website content. We can also guide you on simple phone photos that look great on the site.</p></details>
+        <details><summary>What support do I get after launch?</summary><p>Every project includes a handover with access details and basic guidance. Care plans add hosting, SSL, backups, security checks and monthly updates, with support replies within one business day.</p></details>
+        <details><summary>What if I want to cancel or pause?</summary><p>Care plans can be cancelled anytime. For projects, the written quote states the milestone and cancellation terms clearly before you pay anything — no fine print surprises.</p></details>
+        <details><summary>How do enquiries reach me?</summary><p>Through whichever channel you prefer: WhatsApp, email, or a simple form. Most small businesses choose WhatsApp so they can reply to customers instantly.</p></details>
+      </div>
+
+      <div class="faq" style="margin-top:36px">
+        <details><summary>Privacy policy <span class="placeholder-tag" style="margin:0 0 0 8px">Draft — to be finalised</span></summary><p>solsite only collects the details you share when you contact us (such as your name, business details and message) and uses them solely to reply and deliver your project. We don't sell your data. A full privacy policy will be published here before online payments or enquiry forms go live.</p></details>
+        <details><summary>Terms of service <span class="placeholder-tag" style="margin:0 0 0 8px">Draft — to be finalised</span></summary><p>Every project runs on a written quote covering scope, timeline, payment milestones, revisions and cancellation. Domain, hosting and content remain your property. Full terms will be published here shortly; until then, your written quote is the agreement.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding-top:8px">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Contact</span>
+        <h2>Talk to a real person.</h2>
+        <p class="lead">Message us with two lines about your business. We usually reply within one business day with ideas and next steps — no pressure, no jargon.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card"><h3>Instagram</h3><p>Fastest way to reach us right now.<br><a href="https://instagram.com/solsite.in" target="_blank" rel="noopener">@solsite.in</a></p></div>
+        <div class="contact-card"><h3>WhatsApp</h3><p>WhatsApp number to be added.<br><span class="placeholder-tag">Coming soon</span></p></div>
+        <div class="contact-card"><h3>Email</h3><p>Business email to be added.<br><span class="placeholder-tag">Coming soon</span></p></div>
+        <div class="contact-card"><h3>Location</h3><p>Based in Vapi, Gujarat.<br>Working online with clients across India.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap">
+      <svg class="sun" width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#FFC53D" stroke-width="3.4" stroke-linecap="round"><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9 9l4.2 4.2M34.8 34.8L39 39M39 9l-4.2 4.2M13.2 34.8L9 39"/></g><circle cx="24" cy="24" r="11.5" fill="#FFC53D"/><circle cx="20.4" cy="22.6" r="1.7" fill="#111827"/><circle cx="27.6" cy="22.6" r="1.7" fill="#111827"/><path d="M19.6 27.2c1.4 1.8 3 2.6 4.4 2.6s3-.8 4.4-2.6" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/></svg>
+      <h2>Ready to bring some<br>sunshine to your business?</h2>
+      <p>DM “SITE” on Instagram and tell us about your shop, clinic, startup or idea. You'll get a reply from Ritesh with honest options and a fixed written quote.</p>
+      <a class="btn" href="https://instagram.com/solsite.in" target="_blank" rel="noopener">@solsite.in on Instagram →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#7C3AED" stroke-width="3.4" stroke-linecap="round"><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9 9l4.2 4.2M34.8 34.8L39 39M39 9l-4.2 4.2M13.2 34.8L9 39"/></g><circle cx="24" cy="24" r="11.5" fill="#FFC53D"/><circle cx="20.4" cy="22.6" r="1.7" fill="#111827"/><circle cx="27.6" cy="22.6" r="1.7" fill="#111827"/><path d="M19.6 27.2c1.4 1.8 3 2.6 4.4 2.6s3-.8 4.4-2.6" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/></svg><span>solsite<span class="dot">.</span></span></a>
+        <p>Websites with sunshine — fast, friendly websites and digital services for small businesses of every kind, from Vapi to all of India.</p>
+      </div>
+      <nav aria-label="Services">
+        <a href="#services" data-open-tab="panel-web">Web Development</a>
+        <a href="#services" data-open-tab="panel-app">App Development</a>
+        <a href="#services" data-open-tab="panel-ai">AI &amp; Automation</a>
+        <a href="#services" data-open-tab="panel-design">UI/UX Design</a>
+        <a href="#services" data-open-tab="panel-ecom">E-commerce</a>
+        <a href="#services" data-open-tab="panel-care">Care &amp; Hosting</a>
+      </nav>
+      <nav aria-label="Company">
+        <a href="#work">Sample work</a><a href="#trust">Why solsite</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      </nav>
+      <nav aria-label="Contact">
+        <a href="https://instagram.com/solsite.in" target="_blank" rel="noopener">Instagram · @solsite.in</a>
+        <span>WhatsApp · coming soon</span>
+        <span>Email · coming soon</span>
+        <span>Vapi, Gujarat · India</span>
+      </nav>
+    </div>
+    <div class="copy"><span>© 2026 solsite. Made with sunshine in Vapi, Gujarat.</span><span>Fast even on weak internet ☀</span></div>
+  </div>
+</footer>
+
+<script>
+// Mobile menu
+var btn=document.getElementById('menuBtn'),links=document.getElementById('navlinks');
+btn.addEventListener('click',function(){
+  var open=links.classList.toggle('open');
+  btn.setAttribute('aria-expanded',open?'true':'false');
+  btn.textContent=open?'✕':'☰';
+});
+links.addEventListener('click',function(){links.classList.remove('open');btn.textContent='☰';btn.setAttribute('aria-expanded','false');});
+
+// Duplicate ticker content once for a seamless loop
+var t=document.getElementById('ticker');t.innerHTML+=t.innerHTML;
+
+// Service tabs (accessible, keyboard friendly).
+// Without JS every panel stays visible, stacked in order.
+var tabs=Array.prototype.slice.call(document.querySelectorAll('.tabbar [role="tab"]'));
+function activateTab(tab,focus){
+  tabs.forEach(function(x){
+    var selected=x===tab;
+    x.setAttribute('aria-selected',selected?'true':'false');
+    x.tabIndex=selected?0:-1;
+    var panel=document.getElementById(x.getAttribute('data-panel'));
+    panel.hidden=!selected;
+    if(selected){
+      panel.classList.remove('panel-in');
+      void panel.offsetWidth; /* restart the fade */
+      panel.classList.add('panel-in');
+    }
+  });
+  if(focus)tab.focus();
+}
+tabs.forEach(function(tab,i){
+  tab.addEventListener('click',function(){activateTab(tab,false);});
+  tab.addEventListener('keydown',function(e){
+    var n=null;
+    if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];
+    else if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+    else if(e.key==='Home')n=tabs[0];
+    else if(e.key==='End')n=tabs[tabs.length-1];
+    if(n){e.preventDefault();activateTab(n,true);}
+  });
+});
+activateTab(tabs[0],false);
+
+// Footer service links open the matching tab
+Array.prototype.forEach.call(document.querySelectorAll('[data-open-tab]'),function(a){
+  a.addEventListener('click',function(){
+    var id=a.getAttribute('data-open-tab');
+    tabs.forEach(function(tab){if(tab.getAttribute('data-panel')===id)activateTab(tab,false);});
+  });
+});
+
+/* ===== Little animations ===== */
+// Wrap button arrows so they can nudge on hover (plain text without JS)
+Array.prototype.forEach.call(document.querySelectorAll('.btn'),function(b){
+  for(var i=b.childNodes.length-1;i>=0;i--){
+    var node=b.childNodes[i];
+    if(node.nodeType===3 && node.nodeValue.indexOf('→')>-1){
+      var parts=node.nodeValue.split('→');
+      var frag=document.createDocumentFragment();
+      frag.appendChild(document.createTextNode(parts[0]));
+      var arrow=document.createElement('span');
+      arrow.className='arrow';arrow.setAttribute('aria-hidden','true');
+      arrow.textContent='→';
+      frag.appendChild(arrow);
+      frag.appendChild(document.createTextNode(parts.slice(1).join('→')));
+      b.replaceChild(frag,node);
+      break;
+    }
+  }
+});
+
+if('IntersectionObserver' in window){
+  // Pause looping animations while they are offscreen (saves battery/CPU)
+  var pauseIO=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var target=e.target.id==='tickerTrackWrap'?t:e.target;
+      target.classList.toggle('anim-paused',!e.isIntersecting);
+    });
+  },{threshold:0});
+  t.parentElement.id='tickerTrackWrap';
+  pauseIO.observe(t.parentElement);
+  Array.prototype.forEach.call(document.querySelectorAll('.sun'),function(s){pauseIO.observe(s);});
+
+  // Scroll reveal: only when the head script enabled the hidden state
+  if(document.documentElement.classList.contains('js-anim')){
+    if(window.__animFallback)clearTimeout(window.__animFallback);
+    var revealEls=document.querySelectorAll(
+      '.center,.work-card,.founder-card,.trust-card,.reviews,'+
+      '.process-head,.step,.price-card,.price-notes .info-card,'+
+      '.faq details,.contact-card,.cta h2,.cta p');
+    Array.prototype.forEach.call(revealEls,function(el){
+      var siblings=el.parentElement?Array.prototype.slice.call(el.parentElement.children):[];
+      var idx=Math.max(0,siblings.indexOf(el));
+      el.style.setProperty('--d',(Math.min(idx,5)*70)+'ms');
+    });
+    var revealIO=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var el=e.target;
+        revealIO.unobserve(el);
+        el.classList.add('reveal-in');
+        var delay=parseInt(el.style.getPropertyValue('--d'),10)||0;
+        setTimeout(function(){
+          el.classList.add('reveal-done');
+          el.classList.remove('reveal-in');
+          el.style.removeProperty('--d');
+        },780+delay);
+      });
+    },{threshold:0.05,rootMargin:'0px 0px 40px 0px'});
+    Array.prototype.forEach.call(revealEls,function(el){revealIO.observe(el);});
+  }
+}
+</script>
+</body>
+</html>
