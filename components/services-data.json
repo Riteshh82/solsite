@@ -1,0 +1,308 @@
+[
+  {
+    "key": "web",
+    "label": "Web Development",
+    "title": "Web Development",
+    "intro": "We build modern, high-performance websites that are responsive, secure and easy to use on any phone — designed around one clear action for your customer: call, message, book or buy. Lightweight code means your pages stay fast even on weak internet.",
+    "included": [
+      "Mobile-first design in your brand colours",
+      "Services, about, gallery & contact pages",
+      "Call, WhatsApp & enquiry buttons",
+      "Google Maps, timings & review links",
+      "Basic SEO setup (titles, descriptions, sitemap)",
+      "Speed optimisation for slow connections"
+    ],
+    "deliverTitle": "Deliverables & timeline",
+    "big": "About 1–3 weeks",
+    "deliverText": "Typical for a small-business site once your content is ready. You receive the live website on your own domain, login/access details, and a short handover note explaining how everything works.",
+    "deliverList": [
+      "Homepage design for your approval first",
+      "Two revision rounds included",
+      "Launch checklist & basic training"
+    ],
+    "techTitle": "Technologies we build with",
+    "techs": [
+      {
+        "box": "Re",
+        "color": "#2563EB",
+        "name": "React",
+        "small": "Interactive interfaces"
+      },
+      {
+        "box": "N",
+        "color": "#111827",
+        "name": "Next.js",
+        "small": "Fast, SEO-friendly sites"
+      },
+      {
+        "box": "JS",
+        "color": "#B45309",
+        "name": "JavaScript",
+        "small": "Web functionality"
+      },
+      {
+        "box": "Nd",
+        "color": "#15803D",
+        "name": "Node.js",
+        "small": "Forms & backends"
+      }
+    ],
+    "note": null,
+    "cta": "Get a website quote"
+  },
+  {
+    "key": "app",
+    "label": "App Development",
+    "title": "App Development",
+    "intro": "For businesses that need more than a website — booking systems, customer dashboards, order tracking or internal tools. We start with the simplest version that solves your problem, so you don't pay for features nobody uses.",
+    "included": [
+      "Progressive web apps (installable, no app-store wait)",
+      "Login, dashboards & admin panels",
+      "Booking, enquiry & order workflows",
+      "Notifications via email or WhatsApp",
+      "Database setup & backups",
+      "Testing on real phones before launch"
+    ],
+    "deliverTitle": "Deliverables & timeline",
+    "big": "About 3–8 weeks",
+    "deliverText": "Depends on features; we agree a fixed scope and milestone plan before starting. You see a working demo at each milestone — payment is linked to those milestones, not paid all upfront.",
+    "deliverList": [
+      "Feature list agreed in writing",
+      "Demo link at every milestone",
+      "Handover of code & accounts"
+    ],
+    "techTitle": "Technologies we build with",
+    "techs": [
+      {
+        "box": "Re",
+        "color": "#2563EB",
+        "name": "React",
+        "small": "App interfaces"
+      },
+      {
+        "box": "N",
+        "color": "#111827",
+        "name": "Next.js",
+        "small": "Full-stack web apps"
+      },
+      {
+        "box": "PWA",
+        "color": "#7C3AED",
+        "name": "PWA",
+        "small": "Installable web apps"
+      },
+      {
+        "box": "Nd",
+        "color": "#15803D",
+        "name": "Node.js",
+        "small": "APIs & databases"
+      }
+    ],
+    "note": "Native Android/iOS apps are available on request with trusted partners — we'll tell you honestly if a web app is the smarter, cheaper first step.",
+    "cta": "Discuss your app idea"
+  },
+  {
+    "key": "ai",
+    "label": "AI & Automation",
+    "title": "AI & Automation",
+    "intro": "Practical automation for small teams: instant replies to common questions, enquiry sorting, follow-up reminders and simple chat assistants trained on your own business information — so no lead waits while you're busy.",
+    "included": [
+      "Website chat assistant for FAQs",
+      "WhatsApp enquiry auto-replies & routing",
+      "Lead capture into a sheet or CRM",
+      "Follow-up & reminder workflows",
+      "Review-request messages after service",
+      "Human handover whenever a person is needed"
+    ],
+    "deliverTitle": "Deliverables & timeline",
+    "big": "About 1–4 weeks",
+    "deliverText": "We map your current process first, automate one workflow at a time, and test with real examples from your business before it goes live. You approve every message template.",
+    "deliverList": [
+      "Workflow map before building",
+      "You approve all message wording",
+      "Usage costs explained upfront"
+    ],
+    "techTitle": "Tools we work with",
+    "techs": [
+      {
+        "box": "AI",
+        "color": "#7C3AED",
+        "name": "AI Chat",
+        "small": "On request"
+      },
+      {
+        "box": "Wa",
+        "color": "#15803D",
+        "name": "WhatsApp",
+        "small": "Enquiry automation"
+      },
+      {
+        "box": "API",
+        "color": "#2563EB",
+        "name": "Integrations",
+        "small": "Forms, sheets, CRM"
+      },
+      {
+        "box": "⚙",
+        "color": "#B45309",
+        "name": "Workflows",
+        "small": "Reminders & follow-ups"
+      }
+    ],
+    "note": "Advanced AI features are scoped case-by-case, with partners where needed — we'll only recommend automation that genuinely saves you time.",
+    "cta": "Automate one workflow"
+  },
+  {
+    "key": "design",
+    "label": "UI/UX Design",
+    "title": "UI/UX Design",
+    "intro": "Design that makes your business look established and makes the next step obvious. We design for your actual customers — often on mid-range phones, often in a hurry — not for design awards.",
+    "included": [
+      "Homepage & key-page designs",
+      "Colour, font & logo usage direction",
+      "Mobile and desktop layouts",
+      "Readable text & accessible contrast",
+      "Buttons and forms designed to be tapped easily",
+      "Design files handed over to you"
+    ],
+    "deliverTitle": "Deliverables & timeline",
+    "big": "About 1–2 weeks",
+    "deliverText": "You review designs before any building starts, so changes are cheap and fast. Two revision rounds are included; extra rounds are quoted transparently if you want them.",
+    "deliverList": [
+      "Design approval before development",
+      "Two revision rounds included",
+      "Files & assets are yours"
+    ],
+    "techTitle": "How we design",
+    "techs": [
+      {
+        "box": "Aa",
+        "color": "#7C3AED",
+        "name": "Typography",
+        "small": "Clear, readable type"
+      },
+      {
+        "box": "◐",
+        "color": "#D6336C",
+        "name": "Colour",
+        "small": "Brand-matched palette"
+      },
+      {
+        "box": "▦",
+        "color": "#2563EB",
+        "name": "Layouts",
+        "small": "Mobile-first grids"
+      },
+      {
+        "box": "♿",
+        "color": "#15803D",
+        "name": "Accessibility",
+        "small": "Contrast & tap targets"
+      }
+    ],
+    "note": null,
+    "cta": "Start with a design"
+  },
+  {
+    "key": "ecom",
+    "label": "E-commerce",
+    "title": "E-commerce",
+    "intro": "Sell online without the headache: a clean product catalogue, UPI-friendly checkout, and order notifications that reach you instantly. Start small, add features as sales grow.",
+    "included": [
+      "Product catalogue with photos & prices",
+      "Cart & checkout setup",
+      "UPI / card payment gateway integration",
+      "Order alerts on email or WhatsApp",
+      "Delivery & returns information pages",
+      "Basic training to add products yourself"
+    ],
+    "deliverTitle": "Deliverables & timeline",
+    "big": "About 2–5 weeks",
+    "deliverText": "Timeline depends on product count and payment-gateway approval (which is in your business name, so payouts go directly to you). We test a full order together before launch.",
+    "deliverList": [
+      "Payments settle to your account",
+      "Test order before go-live",
+      "Product-upload guidance included"
+    ],
+    "techTitle": "Platforms & payments",
+    "techs": [
+      {
+        "box": "Sh",
+        "color": "#15803D",
+        "name": "Shopify",
+        "small": "On request"
+      },
+      {
+        "box": "Wo",
+        "color": "#7C3AED",
+        "name": "WooCommerce",
+        "small": "On request"
+      },
+      {
+        "box": "₹",
+        "color": "#2563EB",
+        "name": "UPI Payments",
+        "small": "Gateway setup"
+      },
+      {
+        "box": "Wa",
+        "color": "#B45309",
+        "name": "WhatsApp Orders",
+        "small": "Simple catalogue selling"
+      }
+    ],
+    "note": "Platform and gateway fees are paid by you directly to the provider — we'll show you the exact costs before you commit, with no hidden markups.",
+    "cta": "Plan your online store"
+  },
+  {
+    "key": "care",
+    "label": "Care & Hosting",
+    "title": "Care & Hosting",
+    "intro": "Your website stays live, secure and up to date without you touching anything. Domain, hosting, SSL, backups and small content updates — handled, with a human you can message when something needs changing.",
+    "included": [
+      "Domain & hosting setup in your name",
+      "SSL certificate (the padlock) kept active",
+      "Regular backups",
+      "Small content updates each month",
+      "Uptime & security checks",
+      "Renewal reminders before anything expires"
+    ],
+    "deliverTitle": "How it works",
+    "big": "Monthly, cancel anytime",
+    "deliverText": "No long lock-in contracts. If you ever leave, your domain, content and backups go with you — we hand over access details and help with the move.",
+    "deliverList": [
+      "Everything registered in your name",
+      "Support reply within one business day",
+      "No lock-in, ever"
+    ],
+    "techTitle": "What's covered",
+    "techs": [
+      {
+        "box": "🔒",
+        "color": "#15803D",
+        "name": "SSL",
+        "small": "Secure connection"
+      },
+      {
+        "box": "↺",
+        "color": "#2563EB",
+        "name": "Backups",
+        "small": "Regular & restorable"
+      },
+      {
+        "box": "◎",
+        "color": "#7C3AED",
+        "name": "Monitoring",
+        "small": "Uptime checks"
+      },
+      {
+        "box": "✎",
+        "color": "#B45309",
+        "name": "Updates",
+        "small": "Content changes"
+      }
+    ],
+    "note": null,
+    "cta": "Ask about care plans"
+  }
+]
